@@ -6,14 +6,13 @@ from langchain_core.embeddings import Embeddings
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from qdrant_client import QdrantClient
 
-
 # api/.env
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_prefix="RAG_", env_file=ENV_FILE, extra="ignore"
+        env_prefix="CLAUSE_", env_file=ENV_FILE, extra="ignore"
     )
 
     # App
@@ -55,16 +54,20 @@ class Settings(BaseSettings):
     # Prompts
     system_prompt_version: str = "v1"
 
+    database_uri: str = ""
+
 
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
 
 def get_embeddings(settings: Settings) -> Embeddings:
     return init_embeddings(
         model=settings.embed_model,
         provider=settings.embed_provider,
     )
+
 
 def get_qdrant_client(settings: Settings) -> QdrantClient:
     if settings.qdrant_url:

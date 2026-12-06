@@ -1,0 +1,50 @@
+import asyncio
+
+from langchain.agents import create_agent
+from langchain.mcp import MCPAdapter
+from langchain.messages import HumanMessage
+
+from app.core.config import get_settings
+from app.llm.models import get_chat_model
+
+SERVER = {
+    "mcpServers": {
+        "postgres": {
+            "command": "uvx",
+            "args": [
+                "--overrides",
+                "fix.txt",
+                "postgres-mcp@0.3.0",
+                "--acces-model=restricted",
+            ],
+            "env": {"DATABASE_URI": "postgresql://postgres:123456@localhost:5432/test"},
+        }
+    }
+}
+
+
+async def main() -> None:
+    async with MCPAdapter(target=SERVER) as mcp:
+        for tool in await mcp.list_tools():
+            print(tool.name)
+
+
+async def main() -> None:
+    async with MCPAdapter(target=SERVER) as mcp:
+        postgres_mcp_tools = await mcp.list_tools()
+        agent = create_agent(
+            model=get_chat_model(settings=get_settings()),
+            tools=postgres_mcp_tools,
+            system_prompt="",
+        )
+
+        query = "which postgres version am i runnig "
+        result = await agent.ainvoke(input={"messages": [HumanMessage(content=query)]})
+
+        for message in result["messages"]:
+            # print(result["messages"][-1].text)
+            print(message.pretty_print())
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
