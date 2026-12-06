@@ -31,4 +31,6 @@ wheels/
 # Virtual environments
 .venv
 qdrant_data/
->>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250
+>>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250    
+
+.env.example   
