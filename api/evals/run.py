@@ -3,12 +3,18 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+<<<<<<< HEAD
 from app.services.agent import ClauseAgent
+=======
+from app.services.chat import RAGService
+
+>>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250
 
 EVALS_DIR = Path(__file__).resolve().parent
 GOLDEN_FILE = EVALS_DIR / "golden.jsonl"
 RESULTS_DIR = EVALS_DIR / "results"
 
+<<<<<<< HEAD
 REFUSALS = [
     "don't know",
     "do not know",
@@ -32,6 +38,15 @@ CONFIG_KEYS = [
     "score_threshold",
     "system_prompt_version",
 ]
+=======
+REFUSALS = ["don't know", "do not know", "not mention", "doesn't mention",
+            "doesn't cover", "does not cover", "no information"]
+
+# Settings worth recording so runs can be compared
+CONFIG_KEYS = ["chat_provider", "chat_model", "chat_temperature",
+               "embed_provider", "embed_model", "chunk_size", "chunk_overlap",
+               "top_k", "score_threshold", "system_prompt"]
+>>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250
 
 
 def clean(text):
@@ -56,10 +71,17 @@ def load_tests():
         return [json.loads(line) for line in f if line.strip()]
 
 
+<<<<<<< HEAD
 def run_test(agent, t):
     """Ask one golden question and grade the answer."""
     start = time.perf_counter()
     result = agent.ask(t["question"])
+=======
+def run_test(rag, t):
+    """Ask one golden question and grade the answer."""
+    start = time.perf_counter()
+    result = rag.ask(t["question"])
+>>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250
     record = {
         "id": t["id"],
         "type": t["type"],
@@ -72,17 +94,26 @@ def run_test(agent, t):
 
     if t["type"] == "answerable":
         # What did the librarian actually hand the writer?
+<<<<<<< HEAD
         chunks = agent.store.similarity_search(t["question"], k=agent.settings.top_k)
+=======
+        chunks = rag.store.similarity_search(t["question"], k=rag.settings.top_k)
+>>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250
         context = clean(" ".join(c.page_content for c in chunks))
 
         record["page_hit"] = any(s.page in t["expected_pages"] for s in result.sources)
         record["fact_in_chunks"] = all(has(context, w) for w in t["must_include"])
         record["passed"] = all(has(answer, w) for w in t["must_include"])
+<<<<<<< HEAD
         record["blame"] = (
             "generator: the fact WAS in the chunks"
             if record["fact_in_chunks"]
             else "retriever: the fact was NOT in the chunks"
         )
+=======
+        record["blame"] = ("generator: the fact WAS in the chunks" if record["fact_in_chunks"]
+                           else "retriever: the fact was NOT in the chunks")
+>>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250
     elif t["type"] == "out_of_scope":
         record["passed"] = any(p in answer for p in REFUSALS)
         record["blame"] = "should have said it doesn't know"
@@ -120,11 +151,16 @@ def save_report(report, started):
 def main():
     started = datetime.now()
     tests = load_tests()
+<<<<<<< HEAD
     agent = ClauseAgent()
+=======
+    rag = RAGService()
+>>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250
     records = []
 
     try:
         for t in tests:
+<<<<<<< HEAD
             record = run_test(agent, t)
             records.append(record)
             print("✓" if record["passed"] else "✗", t["id"])
@@ -133,6 +169,16 @@ def main():
                 print("   blame: ", record["blame"])
     finally:
         agent.close()
+=======
+            record = run_test(rag, t)
+            records.append(record)
+            print("✓" if record["passed"] else "✗", t["id"])
+            if not record["passed"]:
+                print("   answer:", record["answer"])   # full answer, not cut off
+                print("   blame: ", record["blame"])
+    finally:
+        rag.close()
+>>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250
 
     summary = summarize(records)
     print(f"\nPassed: {summary['passed']}/{summary['total']}")
@@ -142,7 +188,11 @@ def main():
     print("Refusal rate:              ", pct(summary["refusal_rate"]))
     print("Leak rate:                 ", pct(summary["leak_rate"]))
 
+<<<<<<< HEAD
     settings = agent.settings.model_dump()
+=======
+    settings = rag.settings.model_dump()
+>>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250
     report = {
         "started_at": started.isoformat(timespec="seconds"),
         "duration_seconds": round((datetime.now() - started).total_seconds(), 1),
@@ -154,4 +204,8 @@ def main():
 
 
 if __name__ == "__main__":
+<<<<<<< HEAD
     main()
+=======
+    main()
+>>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250

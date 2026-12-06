@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # OS / editor
 .DS_Store
 .vscode/
@@ -17,3 +18,16 @@ vector_stores/
 
 # Conversation memory (SqliteSaver checkpoints)
 memory.db*
+=======
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+qdrant_data/
+>>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250

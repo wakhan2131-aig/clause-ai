@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
+<<<<<<< HEAD
     { name = "Wasi tariq ali khan", email = "wakhan2131@gmail.comm" }
 ]
 requires-python = ">=3.13"
@@ -42,4 +43,25 @@ dev = [
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+=======
+    { name = "asadghalib77", email = "asad.ghalib77.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.162.2",
+    "fastembed>=0.9.1",
+    "fonttools>=4.68.0",
+    "ipykernel>=7.4.0",
+    "langchain>=1.4.7",
+    "langchain-community>=0.4.2",
+    "langchain-ollama>=1.1.0",
+    "langchain-qdrant>=1.1.0",
+    "langchain-text-splitters>=1.1.3",
+    "langgraph>=1.2.19",
+    "langgraph-checkpoint-sqlite>=3.1.3",
+    "ollama>=0.6.3",
+    "pydantic>=2.14.2",
+    "pypdf>=7.0.0",
+    "python-dotenv>=1.2.4",
+>>>>>>> d85e069b7760fac2c1aa75b48a0385d6e724d250
 ]
